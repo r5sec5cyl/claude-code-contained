@@ -19,8 +19,16 @@ PWD_ABS := $(shell pwd)
 
 .PHONY: build shell claude clean install-wrapper
 
+# Resolve "latest" to a concrete version so the cached npm-install layer is
+# invalidated exactly when a new release is published. A pinned version can
+# still be forced with: make build CLAUDE_VERSION=2.1.197
+CLAUDE_VERSION ?= latest
+ifeq ($(CLAUDE_VERSION),latest)
+CLAUDE_VERSION := $(shell curl -fsSL https://registry.npmjs.org/@anthropic-ai/claude-code/latest | jq -r .version)
+endif
+
 build:
-	docker build -t $(IMAGE_NAME) .
+	docker build --build-arg CLAUDE_VERSION=$(CLAUDE_VERSION) -t $(IMAGE_NAME) .
 
 # Drop into an interactive Bash shell inside the container
 shell: build
