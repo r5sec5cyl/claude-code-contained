@@ -1,7 +1,7 @@
 claude ()
 {
     if [[ "$1" == "--update" ]]; then
-        repo="${CLAUDE_CODE_REPO:-$HOME/dev/src/github.com/r5sec5cyl/claude-code-contained}"
+        local repo="${CLAUDE_CODE_REPO:-$HOME/dev/src/github.com/r5sec5cyl/claude-code-contained}"
         (cd "$repo" && make build)
         return;
     fi;
