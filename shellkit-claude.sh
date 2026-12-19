@@ -1,7 +1,8 @@
 claude ()
 {
     if [[ "$1" == "--update" ]]; then
-        runat ${HOME}/dev/src/github.com/r5sec5cyl/claude-code-contained make build;
+        repo="${CLAUDE_CODE_REPO:-$HOME/dev/src/github.com/r5sec5cyl/claude-code-contained}"
+        (cd "$repo" && make build)
         return;
     fi;
     if [[ -f ".noai" ]]; then
