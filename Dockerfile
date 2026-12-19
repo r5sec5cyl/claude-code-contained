@@ -28,7 +28,7 @@ LABEL org.opencontainers.image.licenses="Apache-2.0"
 RUN --mount=type=cache,target=/var/cache/apt \
     apt-get update -qq && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      ca-certificates curl git gosu make python3 python3-pip tini && \
+      ca-certificates curl git gosu make python3 python3-pip tini jq bc && \
     rm -rf /var/lib/apt/lists/*
 
 # Use Tini as PID 1 for proper signal handling (docker run --init alternative)
@@ -94,6 +94,8 @@ RUN chmod +x /usr/local/bin/docker-entrypoint.sh && \
 # ----------
 # Working directory & entrypoint
 # ----------
+
+RUN chown -R ${APP_UID}:${APP_GID} /usr/local/lib/node_modules /usr/local/bin
 
 WORKDIR /app
 
